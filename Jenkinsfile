@@ -37,7 +37,7 @@ pipeline {
         }
         stage('checkstyle'){
             steps {
-                sh 'mvn checkstyle:checkstyle' #code analysis
+                sh 'mvn checkstyle:checkstyle' #code analys
             }
         }
     }
