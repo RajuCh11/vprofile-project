@@ -22,6 +22,23 @@ pipeline {
             steps {
                 sh 'mvn -s settings.xml -DskipTests install'
             }
+            post {
+                success {
+                    echo 'archive build artifacts'
+                    archiveArtifacts artifacts: '**/*.war'
+
+                }
+            }
+        }
+        stage('test'){
+            steps {
+                sh 'mvn test' #unit test
+            }
+        }
+        stage('checkstyle'){
+            steps {
+                sh 'mvn checkstyle:checkstyle' #code analysis
+            }
         }
     }
 }
