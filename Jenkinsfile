@@ -32,12 +32,12 @@ pipeline {
         }
         stage('test'){
             steps {
-                sh 'mvn test' #unit test
+                sh 'mvn test'
             }
         }
         stage('checkstyle'){
             steps {
-                sh 'mvn checkstyle:checkstyle' #code analys
+                sh 'mvn checkstyle:checkstyle' 
             }
         }
     }
