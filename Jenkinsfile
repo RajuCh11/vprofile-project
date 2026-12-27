@@ -47,10 +47,10 @@ pipeline {
 
         stage('sonar analysis') {
             environment {
-                scannerHome = tool "${SONARSCANNER}"
+                scannerHome = tool 'sonarscaner'
             }
             steps {
-                withSonarQubeEnv("${SONARSERVER}") {
+                withSonarQubeEnv('sonarserver') {
                     sh """${scannerHome}/bin/sonar-scanner \
                         -Dsonar.projectKey=vprofile \
                         -Dsonar.projectName=vprofile \
@@ -62,6 +62,28 @@ pipeline {
                         -Dsonar.java.checkstyle.reportPaths=target/checkstyle-result.xml
                     """
                 }
+            }
+        }
+
+        stage('Upload Artifact') {
+            steps {
+                nexusArtifactUploader(
+                    nexusVersion: 'nexus3',
+                    protocol: 'http',
+                    nexusUrl: "${NEXUSIP}:${NEXUSPORT}",
+                    groupId: "${NEXUS_GRP_REPO}",
+                    version: "${env.BUILD_ID}:${env.BUILD_TIMESTAMP}",
+                    repository: "${RELEASE_REPO}",
+                    credentialsId: "${NEXUS_LOGIN}",
+                    artifacts: [
+                        [
+                            artifactId: 'vproapp',
+                            classifier: '',
+                            file: 'target/vprofile-v2.war',
+                            type: 'war'
+                        ]
+                    ]
+                )
             }
         }
     }
